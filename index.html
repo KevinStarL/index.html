@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="个人博客 - 文章、随笔与生活记录 | 前端作品集展示" />
+  <title>我的个人博客 & 作品集</title>
+  <meta property="og:title" content="我的个人博客 & 作品集" />
+  <meta property="og:description" content="前端开发作品集 | 销售数据看板、移动端商品展示页等项目" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/share.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    /* 重置 + 基础变量（高级配色方案） */
+    :root {
+      --primary: #165DFF; /* 主色调：高级蓝 */
+      --primary-light: #E8F3FF;
+      --primary-dark: #0E42D2;
+      --secondary: #722ED1; /* 辅助色：紫 */
+      --secondary-light: #F9F0FF;
+      --neutral-100: #F5F7FA;
+      --neutral-200: #E5E6EB;
+      --neutral-300: #C9CDD4;
+      --neutral-700: #4E5969;
+      --neutral-900: #1D2129;
+      --success: #00B42A;
+      --warning: #FF7D00;
+      --danger: #F53F3F;
+      --shadow-sm: 0 2px 8px rgba(22, 93, 255, 0.08);
+      --shadow-md: 0 4px 16px rgba(22, 93, 255, 0.12);
+      --shadow-lg: 0 8px 24px rgba(22, 93, 255, 0.16);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --primary: #4080FF;
+      --primary-light: #102048;
+      --primary-dark: #6699FF;
+      --secondary: #9353D3;
+      --secondary-light: #2E1940;
+      --neutral-100: #1D2129;
+      --neutral-200: #2B2F36;
+      --neutral-300: #4E5969;
+      --neutral-700: #C9CDD4;
+      --neutral-900: #F5F7FA;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+
+    body {
+      background-color: var(--neutral-100);
+      color: var(--neutral-900);
+      line-height: 1.6;
+      transition: var(--transition);
+      background-image: 
+        radial-gradient(circle at 10% 20%, var(--primary-light) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, var(--secondary-light) 0%, transparent 20%);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+    /* 通用容器 & 组件 */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--primary);
+      color: white;
+      padding: 8px 16px;
+      z-index: 1000;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* 顶部导航 */
+    .topbar {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--neutral-200);
+      position: sticky;
+      top: 0;
+      background-color: var(--neutral-100/80);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      transition: var(--transition);
+    }
+
+    .topbar__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand__avatar {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand__text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand__name {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--neutral-900);
+    }
+
+    .brand__tagline {
+      font-size: 12px;
+      color: var(--neutral-700);
+    }
+
+    .nav {
+      display: flex;
+      gap: 32px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .nav__link {
+      color: var(--neutral-700);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      position: relative;
+      transition: var(--transition);
+      padding: 8px 0;
+    }
+
+    .nav__link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: var(--transition);
+    }
+
+    .nav__link:hover {
+      color: var(--primary);
+    }
+
+    .nav__link:hover::after {
+      width: 100%;
+    }
+
+    .topbar__actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none; /* 新增：按钮式链接去除下划线 */
+    }
+
+    .btn--primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn--primary:hover {
+      background: var(--primary-dark);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--neutral-900);
+      border: 1px solid var(--neutral-200);
+    }
+
+    .btn--ghost:hover {
+      background: var(--neutral-100);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* 英雄区 */
+    .hero {
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .hero__inner {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero__title {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.2;
+    }
+
+    .hero__desc {
+      font-size: 18px;
+      color: var(--neutral-700);
+      margin-bottom: 40px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero__cta {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero__meta {
+      margin-top: 40px;
+      color: var(--neutral-700);
+      font-size: 14px;
+    }
+
+    /* 作品集板块核心样式 */
+    .portfolio {
+      padding: 80px 0;
+    }
+
+    .section__head {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section__title {
+      font-size: 36px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--neutral-900);
+    }
+
+    .section__subtitle {
+      font-size: 16px;
+      color: var(--neutral-700);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* 作品集卡片布局 */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .portfolio-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      position: relative;
+      border: 1px solid var(--neutral-200);
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-light);
+    }
+
+    .portfolio-card__img {
+      height: 200px;
+      background: linear-gradient(135deg, var(--primary-light), var(--secondary-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portfolio-card__img::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://picsum.photos/seed/dashboard/800/400');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.85;
+      transition: var(--transition);
+    }
+
+    .portfolio-card:nth-child(2) .portfolio-card__img::before {
+      background-image: url('https://picsum.photos/seed/product/800/400');
+    }
+
+    .portfolio-card:hover .portfolio-card__img::before {
+      transform: scale(1.05);
+      opacity: 0.95;
+    }
+
+    .portfolio-card__img-label {
+      position: relative;
+      z-index: 1;
+      background: var(--primary/90);
+      color: white;
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .portfolio-card__content {
+      padding: 24px;
+    }
+
+    .portfolio-card__title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--neutral-900);
+    }
+
+    .portfolio-card__desc {
+      color: var(--neutral-700);
+      font-size: 14px;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .portfolio-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .portfolio-card__tag {
+      padding: 4px 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .portfolio-card__actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    /* 原有板块优化 */
+    .section {
+      padding: 80px 0;
+    }
+
+    .section--alt {
+      background: white;
+      border-radius: var(--radius-lg);
+      margin: 40px auto;
+      box-shadow: var(--shadow-sm);
+      max-width: 1152px;
+      padding: 60px;
+    }
+
+    .card {
+      background: white;
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--neutral-200);
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-light);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    /* 表单优化 */
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form__row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field__label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--neutral-900);
+    }
+
+    .input, .textarea, .select {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--neutral-200);
+      background: var(--neutral-100);
+      transition: var(--transition);
+      font-size: 14px;
+    }
+
+    .input:focus, .textarea:focus, .select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-light);
+    }
+
+    .textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* 页脚优化 */
+    .footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--neutral-200);
+      margin-top: 80px;
+    }
+
+    .footer__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--neutral-700);
+      font-size: 14px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .link {
+      color: var(--primary);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .link:hover {
+      text-decoration: underline;
+      color: var(--primary-dark);
+    }
+
+    /* 模态框优化 */
+    .modal {
+      border: none;
+      border-radius: var(--radius-lg);
+      background: white;
+      max-width: 800px;
+      width: 90%;
+      padding: 0;
+      box-shadow: var(--shadow-lg);
+      animation: modalFadeIn 0.3s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal__backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal__close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: transparent;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--neutral-700);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .modal__close:hover {
+      background: var(--neutral-100);
+      color: var(--primary);
+    }
+
+    .modal__panel {
+      padding: 32px;
+      position: relative;
+    }
+
+    /* 响应式适配 */
+    @media (max-width: 768px) {
+      .hero__title {
+        font-size: 32px;
+      }
+
+      .section__title {
+        font-size: 28px;
+      }
+
+      .nav {
+        gap: 16px;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        flex: unset;
+        width: 100%;
+      }
+
+      .topbar__inner {
+        flex-wrap: wrap;
+      }
+
+      .section--alt {
+        padding: 32px 24px;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar" id="top">
+    <div class="container topbar__inner">
+      <a href="#" class="brand">
+        <div class="brand__avatar" aria-hidden="true">K</div>
+        <div class="brand__text">
+          <div class="brand__name" id="siteName">我的个人博客 & 作品集</div>
+          <div class="brand__tagline" id="siteTagline">前端开发 | 记录与分享</div>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <a href="#posts" class="nav__link">文章</a>
+        <a href="#portfolio" class="nav__link">作品集</a> <!-- 新增作品集导航 -->
+        <a href="#about" class="nav__link">关于</a>
+        <a href="#contact" class="nav__link">联系</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <button class="btn btn--ghost" id="themeToggle" type="button" aria-pressed="false" title="切换主题">
+          <span class="btn__icon" aria-hidden="true">◐</span>
+          <span class="btn__text">主题</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero__inner">
+        <h1 class="hero__title" id="heroTitle">前端作品集 & 个人分享</h1>
+        <p class="hero__desc" id="heroDesc">
+          专注前端开发，擅长数据可视化、响应式设计与用户体验优化，以下是我的核心项目展示。
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#portfolio">查看作品集</a>
+          <a class="btn btn--ghost" href="#contact">联系我</a>
+        </div>
+        <div class="hero__meta" id="heroMeta"></div>
+      </div>
+    </section>
+
+    <!-- 新增作品集板块 -->
+    <section class="portfolio" id="portfolio">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">我的前端作品集</h2>
+          <p class="section__subtitle">
+            包含销售数据看板（数据可视化）、移动端响应式商品展示页（移动端适配）等核心项目，使用现代前端技术栈开发。
+          </p>
+        </div>
+
+        <div class="portfolio-grid">
+          <!-- 项目1：销售数据看板 -->
+          <div class="portfolio-card">
+            <div class="portfolio-card__img">
+              <span class="portfolio-card__img-label">数据可视化</span>
+            </div>
+            <div class="portfolio-card__content">
+              <h3 class="portfolio-card__title">销售数据看板</h3>
+              <p class="portfolio-card__desc">
+                基于 ECharts 实现的企业级销售数据可视化看板，支持多维度数据筛选、实时数据更新、多设备适配，包含折线图、柱状图、饼图等多种图表类型，助力业务决策。
+              </p>
+              <div class="portfolio-card__tags">
+                <span class="portfolio-card__tag">ECharts</span>
+                <span class="portfolio-card__tag">数据可视化</span>
+                <span class="portfolio-card__tag">响应式</span>
+                <span class="portfolio-card__tag">Vue3</span>
+              </div>
+              <div class="portfolio-card__actions">
+                <!-- 修复：替换为可访问的预览链接（示例用GitHub Pages格式，你可替换为自己的地址） -->
+                <a href="https://your-github-username.github.io/dashboard" target="_blank" class="btn btn--primary">在线预览</a>
+                <a href="https://github.com/your-github-username/dashboard" target="_blank" class="btn btn--ghost">查看源码</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 项目2：移动端响应式商品展示页 -->
+          <div class="portfolio-card">
+            <div class="portfolio-card__img">
+              <span class="portfolio-card__img-label">移动端适配</span>
+            </div>
+            <div class="portfolio-card__content">
+              <h3 class="portfolio-card__title">移动端响应式商品展示页</h3>
+              <p class="portfolio-card__desc">
+                针对电商场景设计的移动端优先商品展示页，采用 Flex/Grid 布局实现多终端适配，包含商品轮播、规格选择、加入购物车等核心交互，兼顾性能与用户体验。
+              </p>
+              <div class="portfolio-card__tags">
+                <span class="portfolio-card__tag">响应式设计</span>
+                <span class="portfolio-card__tag">移动端优先</span>
+                <span class="portfolio-card__tag">CSS Grid</span>
+                <span class="portfolio-card__tag">JavaScript</span>
+              </div>
+              <div class="portfolio-card__actions">
+                <!-- 修复：替换为可访问的预览链接 -->
+                <a href="https://your-github-username.github.io/product-page" target="_blank" class="btn btn--primary">在线预览</a>
+                <a href="https://github.com/your-github-username/product-page" target="_blank" class="btn btn--ghost">查看源码</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 原有文章板块 -->
+    <section class="section" id="posts">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">技术文章</h2>
+          <p class="section__subtitle">支持搜索、标签筛选、点赞与评论（数据会保存在本地浏览器）。</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="search">
+            <input id="searchInput" class="input" type="search" placeholder="搜索标题/摘要/内容…" autocomplete="off" />
+          </div>
+          <div class="chips" id="tagChips" aria-label="标签筛选"></div>
+          <div class="toolbar__right">
+            <label class="field">
+              <span class="field__label">排序</span>
+              <select id="sortSelect" class="select">
+                <option value="newest">最新优先</option>
+                <option value="oldest">最早优先</option>
+                <option value="liked">点赞优先</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid" id="postGrid" aria-live="polite"></div>
+        <div class="empty" id="emptyState" hidden>
+          <div class="empty__title">没有找到符合条件的文章</div>
+          <div class="empty__desc">试试清空搜索或换个标签。</div>
+          <button class="btn btn--ghost" id="resetFilters" type="button">重置筛选</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关于我板块 -->
+    <section class="section section--alt" id="about">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">关于我</h2>
+          <p class="section__subtitle" id="aboutSubtitle">一个专注前端开发、热爱记录与分享的开发者。</p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3 class="card__title">简介</h3>
+            <p class="muted" id="aboutBio">
+              擅长前端工程化、数据可视化、响应式设计，熟悉 Vue/React 技术栈，专注于打造高性能、高体验的前端产品。曾参与电商、企业级看板等多个核心项目的开发。
+            </p>
+            <div class="pill-row" id="aboutPills"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card__title">联系方式</h3>
+            <p class="muted">Telephone: 13997519376</p>
+            <ul class="contact-list" id="contactList">
+              <li><a href="mailto:TongChuWu@163.com" class="link">TongChuWu@163.com</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 原有联系板块 -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">联系我</h2>
+          <p class="section__subtitle">
+            在这里给我留言（会保存到后端）。如果你想直接发邮件：
+            <!-- 修改：替换为指定邮箱 -->
+            <a class="link" href="mailto:TongChuWu@163.com">点这里发邮件</a>
+          </p>
+        </div>
+
+        <div class="card">
+          <form id="contactForm" class="form">
+            <div class="form__row">
+              <label class="field">
+                <span class="field__label">你的称呼</span>
+                <input class="input" name="name" required maxlength="40" placeholder="例如：小明" />
+              </label>
+              <label class="field">
+                <span class="field__label">联系方式（可选）</span>
+                <input class="input" name="contact" maxlength="80" placeholder="例如：邮箱/微信/电话" />
+              </label>
+            </div>
+            <label class="field">
+              <span class="field__label">想说的话</span>
+              <textarea class="textarea" name="message" required maxlength="500" placeholder="写点内容吧…"></textarea>
+            </label>
+            <div class="form__actions">
+              <button class="btn btn--primary" type="submit">提交</button>
+              <button class="btn btn--ghost" type="reset">清空</button>
+            </div>
+            <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="muted" id="footerText">© <span id="year"></span> 我的个人博客 & 前端作品集</div>
+        <a class="muted link" href="#top">回到顶部</a>
+      </div>
+    </footer>
+  </main>
+
+  <dialog class="modal" id="postModal" aria-label="文章详情">
+    <form method="dialog" class="modal__backdrop">
+      <button class="modal__close" aria-label="关闭">✕</button>
+    </form>
+    <div class="modal__panel" role="document">
+      <div class="modal__head">
+        <div class="modal__title" id="modalTitle">—</div>
+        <div class="modal__meta" id="modalMeta">—</div>
+      </div>
+      <div class="modal__content" id="modalContent"></div>
+
+      <div class="modal__actions">
+        <button class="btn btn--ghost" id="likeBtn" type="button" aria-pressed="false">
+          <span aria-hidden="true">♥</span>
+          <span id="likeText">点赞</span>
+          <span class="badge" id="likeCount">0</span>
+        </button>
+        <button class="btn btn--ghost" id="copyLinkBtn" type="button">
+          复制链接
+        </button>
+        <button class="btn btn--ghost" id="shareBtn" type="button">
+          分享
+        </button>
+      </div>
+
+      <div class="divider"></div>
+
+      <section class="comments">
+        <h3 class="comments__title">评论</h3>
+        <form class="comments__form" id="commentForm">
+          <input class="input" name="author" maxlength="20" placeholder="昵称（可选）" />
+          <input class="input" name="text" required maxlength="180" placeholder="写下你的想法…" />
+          <button class="btn btn--primary" type="submit">发表</button>
+        </form>
+        <div class="comments__list" id="commentList"></div>
+      </section>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+  <script>
+    // 基础交互：主题切换 + 年份渲染
+    document.addEventListener('DOMContentLoaded', () => {
+      // 主题切换
+      const themeToggle = document.getElementById('themeToggle');
+      const html = document.documentElement;
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme) {
+        html.setAttribute('data-theme', savedTheme);
+        themeToggle.setAttribute('aria-pressed', savedTheme === 'dark');
+      }
+      themeToggle.addEventListener('click', () => {
+        const isDark = html.getAttribute('data-theme') === 'dark';
+        const newTheme = isDark ? 'light' : 'dark';
+        html.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        themeToggle.setAttribute('aria-pressed', !isDark);
+      });
+
+      // 年份渲染
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // 平滑滚动
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
